@@ -1,0 +1,2836 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mecanitzats i Serveis ALDA SL — Mecanització de Precisió Industrial</title>
+<meta name="description" content="Fabricació de peces de precisió, recanvis i solucions mecàniques amb els més alts estàndards de qualitat. Tornejat, fresat, mecanitzat CNC.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<style>
+/* =========================================================
+   DESIGN TOKENS
+   ========================================================= */
+:root {
+  --c-navy:       #0D0D0D;
+  --c-navy-mid:   #1A1A1A;
+  --c-metal:      #888888;
+  --c-bg:         #F5F5F5;
+  --c-gold:       #CC1520;
+  --c-gold-light: #E52535;
+  --c-text:       #0D0D0D;
+  --c-text-sec:   #555555;
+  --c-text-inv:   #F0F0F0;
+  --c-border:     rgba(0,0,0,0.10);
+  --c-border-md:  rgba(0,0,0,0.18);
+  --c-white:      #FFFFFF;
+
+  --f-sans: 'Inter', 'DM Sans', system-ui, sans-serif;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+
+  --nav-h: 72px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* =========================================================
+   RESET & BASE
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--f-sans);
+  background: var(--c-bg);
+  color: var(--c-text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+button { cursor: pointer; font-family: var(--f-sans); border: none; background: none; }
+
+/* =========================================================
+   TYPOGRAPHY SCALE
+   ========================================================= */
+.t-display {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.t-h1 {
+  font-size: clamp(1.8rem, 3.5vw, 2.75rem);
+  font-weight: 300;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+}
+.t-h2 {
+  font-size: clamp(1.3rem, 2.5vw, 1.85rem);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.t-h3 {
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.005em;
+}
+.t-body { font-size: 0.9375rem; line-height: 1.7; }
+.t-small { font-size: 0.8125rem; line-height: 1.5; }
+.t-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   UTILITY
+   ========================================================= */
+.container {
+  max-width: 1260px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 40px;
+  padding-right: 40px;
+}
+.container--narrow { max-width: 880px; }
+.container--wide   { max-width: 1440px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; overflow: hidden; clip: rect(0,0,0,0);
+  white-space: nowrap; border: 0;
+}
+
+.gold-line {
+  display: block;
+  width: 40px; height: 2px;
+  background: var(--c-gold);
+  margin-bottom: 1.25rem;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 28px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+  transition: all 0.24s var(--ease-out);
+  white-space: nowrap;
+}
+.btn--primary {
+  background: var(--c-gold);
+  color: var(--c-white);
+}
+.btn--primary:hover {
+  background: var(--c-gold-light);
+  transform: translateY(-1px);
+}
+.btn--outline {
+  border: 1px solid rgba(255,255,255,0.42);
+  color: var(--c-white);
+}
+.btn--outline:hover {
+  border-color: rgba(255,255,255,0.75);
+  background: rgba(255,255,255,0.07);
+}
+.btn--outline-dark {
+  border: 1px solid var(--c-border-md);
+  color: var(--c-text);
+}
+.btn--outline-dark:hover {
+  border-color: var(--c-gold);
+  color: var(--c-gold);
+}
+.btn svg { width: 16px; height: 16px; }
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  background: rgba(13,13,13,0.97);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.06);
+  transition: box-shadow 0.4s var(--ease-in-out);
+}
+.nav.scrolled {
+  box-shadow: 0 2px 16px rgba(0,0,0,0.4);
+}
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+.nav__logo {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  margin-right: 3rem;
+  text-decoration: none;
+}
+.nav__logo img {
+  height: 44px;
+  width: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.nav__links {
+  flex: 1;
+  justify-content: center;
+}
+.nav__logo-main {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--c-white);
+  line-height: 1;
+}
+.nav__logo-sub {
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-metal);
+}
+.nav__logo-accent {
+  color: var(--c-gold);
+}
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+.nav__link {
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.72);
+  transition: color 0.2s;
+  position: relative;
+}
+.nav__link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--c-gold);
+  transition: width 0.3s var(--ease-out);
+}
+.nav__link:hover { color: var(--c-white); }
+.nav__link:hover::after { width: 100%; }
+
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-left: 2rem;
+  border-left: 1px solid rgba(255,255,255,0.10);
+  flex-shrink: 0;
+}
+.nav__lang {
+  display: flex;
+  gap: 0.5rem;
+}
+.nav__lang-btn {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  transition: color 0.2s;
+  padding: 2px 0;
+}
+.nav__lang-btn:hover,
+.nav__lang-btn.active { color: var(--c-white); }
+.nav__lang-btn.active {
+  border-bottom: 1px solid var(--c-gold);
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 680px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--c-navy);
+}
+
+.hero__video-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.hero__video-wrap video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.45;
+}
+/* Fallback / placeholder whilst video loads */
+.hero__video-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg,
+      rgba(13,13,13,0.6) 0%,
+      rgba(26,26,26,0.35) 100%);
+  z-index: 1;
+}
+
+/* Dark overlay gradient */
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to right,
+      rgba(13,13,13,0.85) 0%,
+      rgba(13,13,13,0.55) 55%,
+      rgba(13,13,13,0.15) 100%),
+    linear-gradient(
+      to top,
+      rgba(13,13,13,0.6) 0%,
+      transparent 50%);
+  z-index: 2;
+}
+
+/* Subtle grid texture */
+.hero__grid {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 10;
+  max-width: 680px;
+}
+
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  transform: translateY(16px);
+}
+.hero__eyebrow-line {
+  width: 32px; height: 1px;
+  background: var(--c-gold);
+  flex-shrink: 0;
+}
+.hero__eyebrow span {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+}
+
+.hero__title {
+  color: var(--c-white);
+  margin-bottom: 1.25rem;
+  opacity: 0;
+  transform: translateY(20px);
+}
+.hero__title strong {
+  font-weight: 500;
+  color: var(--c-white);
+}
+
+.hero__subtitle {
+  font-size: 1.0625rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.65);
+  max-width: 520px;
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.hero__actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* YouTube iframe background */
+.hero__yt-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+.hero__yt-wrap iframe {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 100vw;
+  height: 56.25vw;
+  min-height: 100vh;
+  min-width: 177.78vh;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  border: none;
+  opacity: 0.52;
+}
+
+/* Hero stats bar */
+.hero__stats {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  z-index: 10;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  background: rgba(13,13,13,0.72);
+  backdrop-filter: blur(8px);
+}
+.hero__stats-inner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  divide-x: 1px;
+}
+.hero__stat {
+  padding: 20px 32px;
+  border-right: 1px solid rgba(255,255,255,0.07);
+  opacity: 0;
+}
+.hero__stat:last-child { border-right: none; }
+.hero__stat-num {
+  font-size: 1.625rem;
+  font-weight: 300;
+  color: var(--c-white);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.hero__stat-num span {
+  color: var(--c-gold);
+  font-weight: 400;
+}
+.hero__stat-label {
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-metal);
+}
+
+/* Scroll indicator */
+.hero__scroll {
+  position: absolute;
+  bottom: 100px;
+  right: 48px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+}
+.hero__scroll span {
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.38);
+  writing-mode: vertical-rl;
+}
+.hero__scroll-line {
+  width: 1px; height: 48px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.38), transparent);
+  animation: scrollLine 2s ease-in-out infinite;
+}
+@keyframes scrollLine {
+  0%   { transform: scaleY(0); transform-origin: top; }
+  50%  { transform: scaleY(1); transform-origin: top; }
+  51%  { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* =========================================================
+   SECTION COMMON
+   ========================================================= */
+.section { padding: 100px 0; }
+.section--dark {
+  background: var(--c-navy);
+  color: var(--c-text-inv);
+}
+.section--mid {
+  background: var(--c-navy-mid);
+  color: var(--c-text-inv);
+}
+.section--light { background: var(--c-white); }
+.section--bg    { background: var(--c-bg); }
+
+.section__header { margin-bottom: 56px; }
+.section__header--center { text-align: center; }
+.section__header--center .gold-line { margin-left: auto; margin-right: auto; }
+
+.section__label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+  margin-bottom: 12px;
+}
+.section__title { color: inherit; }
+
+.section--dark  .section__title { color: var(--c-text-inv); }
+.section--mid   .section__title { color: var(--c-text-inv); }
+
+.section__desc {
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--c-text-sec);
+  max-width: 560px;
+  line-height: 1.75;
+  margin-top: 1rem;
+}
+.section--dark  .section__desc { color: rgba(255,255,255,0.55); }
+.section--mid   .section__desc { color: rgba(255,255,255,0.55); }
+
+/* =========================================================
+   INTRO / ABOUT STRIP
+   ========================================================= */
+.intro {
+  background: var(--c-white);
+  padding: 80px 0;
+  border-bottom: 1px solid var(--c-border);
+}
+.intro__inner {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 64px;
+  align-items: start;
+}
+.intro__divider {
+  width: 1px;
+  background: var(--c-border-md);
+  align-self: stretch;
+}
+.intro__tagline {
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  font-weight: 300;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--c-navy);
+}
+.intro__tagline em {
+  font-style: normal;
+  color: var(--c-gold);
+}
+.intro__body {
+  color: var(--c-text-sec);
+  font-weight: 300;
+  line-height: 1.8;
+}
+.intro__certs {
+  display: flex;
+  gap: 24px;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+.intro__cert {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--c-border-md);
+  border-radius: var(--radius-sm);
+}
+.intro__cert svg { color: var(--c-gold); }
+.intro__cert span {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--c-text-sec);
+}
+
+/* =========================================================
+   CAPACITATS
+   ========================================================= */
+.caps__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1px;
+  background: var(--c-border);
+}
+.cap-card {
+  position: relative;
+  background: var(--c-white);
+  overflow: hidden;
+  cursor: pointer;
+}
+.cap-card__image {
+  position: relative;
+  height: 240px;
+  background: var(--c-navy-mid);
+  overflow: hidden;
+}
+.cap-card__image img,
+.cap-card__image video {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-out);
+  display: block;
+}
+.cap-card:hover .cap-card__image img,
+.cap-card:hover .cap-card__image video {
+  transform: scale(1.04);
+}
+.cap-card__image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(13,13,13,0.75) 0%, transparent 55%);
+}
+.cap-card__num {
+  position: absolute;
+  top: 16px; right: 20px;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.38);
+}
+.cap-card__body {
+  padding: 28px 28px 32px;
+}
+.cap-card__icon {
+  width: 36px; height: 36px;
+  color: var(--c-gold);
+  margin-bottom: 16px;
+}
+.cap-card__title {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--c-navy);
+  margin-bottom: 10px;
+  letter-spacing: 0.01em;
+}
+.cap-card__desc {
+  font-size: 0.875rem;
+  color: var(--c-text-sec);
+  line-height: 1.7;
+  font-weight: 300;
+}
+.cap-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 20px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+  transition: gap 0.2s;
+}
+.cap-card__link svg { width: 14px; height: 14px; }
+.cap-card:hover .cap-card__link { gap: 10px; }
+
+/* =========================================================
+   MAQUINARIA SHOWROOM
+   ========================================================= */
+.maq__filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+  align-items: center;
+}
+.filter-btn {
+  padding: 7px 18px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid var(--c-border-md);
+  border-radius: var(--radius-sm);
+  color: var(--c-text-sec);
+  background: transparent;
+  transition: all 0.2s;
+}
+.filter-btn:hover {
+  border-color: var(--c-gold);
+  color: var(--c-gold);
+}
+.filter-btn.active {
+  background: var(--c-gold);
+  border-color: var(--c-gold);
+  color: var(--c-white);
+}
+
+.maq__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 24px;
+}
+.maq-card {
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+}
+.maq-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(13,13,13,0.1);
+}
+.maq-card__image {
+  height: 200px;
+  background: var(--c-navy);
+  overflow: hidden;
+  position: relative;
+}
+.maq-card__image img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+  transition: opacity 0.3s;
+}
+.maq-card:hover .maq-card__image img { opacity: 1; }
+.maq-card__badge {
+  position: absolute;
+  top: 12px; left: 12px;
+  padding: 4px 10px;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--c-gold);
+  color: var(--c-white);
+  border-radius: var(--radius-sm);
+}
+.maq-card__body { padding: 24px; }
+.maq-card__title {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--c-navy);
+  margin-bottom: 6px;
+}
+.maq-card__model {
+  font-size: 0.75rem;
+  color: var(--c-metal);
+  letter-spacing: 0.04em;
+  margin-bottom: 16px;
+}
+.maq-card__specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--c-border);
+}
+.maq-card__spec-item {}
+.maq-card__spec-label {
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-metal);
+  margin-bottom: 2px;
+}
+.maq-card__spec-val {
+  font-size: 0.8125rem;
+  color: var(--c-text);
+  font-weight: 500;
+}
+
+/* =========================================================
+   TIMELINE
+   ========================================================= */
+.timeline {
+  position: relative;
+  padding: 0;
+}
+.timeline__track {
+  position: absolute;
+  top: 32px;
+  left: calc(50% - 1px);
+  width: 1px;
+  height: calc(100% - 64px);
+  background: var(--c-border-md);
+}
+.timeline__items {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.timeline__item {
+  display: grid;
+  grid-template-columns: 1fr 64px 1fr;
+  gap: 0;
+  align-items: start;
+  padding: 32px 0;
+}
+.timeline__item:nth-child(even) .timeline__content { grid-column: 1; }
+.timeline__item:nth-child(even) .timeline__dot    { grid-column: 2; }
+.timeline__item:nth-child(even) .timeline__empty  { grid-column: 3; }
+.timeline__item:nth-child(odd)  .timeline__empty  { grid-column: 1; }
+.timeline__item:nth-child(odd)  .timeline__dot    { grid-column: 2; }
+.timeline__item:nth-child(odd)  .timeline__content { grid-column: 3; }
+
+.timeline__dot {
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+}
+.timeline__dot-inner {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--c-navy);
+  border: 2px solid var(--c-border-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--c-gold);
+  letter-spacing: 0.04em;
+  position: relative;
+  z-index: 2;
+}
+.timeline__content {
+  padding: 0 24px;
+}
+.timeline__step-label {
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+  margin-bottom: 6px;
+}
+.timeline__step-title {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--c-text-inv);
+  margin-bottom: 8px;
+}
+.timeline__step-desc {
+  font-size: 0.875rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.7;
+}
+
+/* =========================================================
+   QUOTE / TRUST BAR
+   ========================================================= */
+.trust {
+  background: var(--c-gold);
+  padding: 40px 0;
+  text-align: center;
+}
+.trust__text {
+  font-size: clamp(1rem, 2.2vw, 1.375rem);
+  font-weight: 300;
+  color: var(--c-white);
+  letter-spacing: -0.005em;
+  line-height: 1.5;
+}
+.trust__text strong {
+  font-weight: 500;
+}
+
+/* =========================================================
+   PROJECTES GALLERY
+   ========================================================= */
+.gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+}
+.gallery__item {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--c-navy-mid);
+  cursor: pointer;
+}
+.gallery__item--lg { grid-column: span 5; grid-row: span 2; }
+.gallery__item--md { grid-column: span 4; }
+.gallery__item--sm { grid-column: span 3; }
+
+.gallery__item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  min-height: 220px;
+  transition: transform 0.7s var(--ease-out), opacity 0.4s;
+}
+.gallery__item:hover img {
+  transform: scale(1.05);
+  opacity: 0.85;
+}
+.gallery__item-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(13,13,13,0.88) 0%, transparent 55%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.gallery__item:hover .gallery__item-overlay { opacity: 1; }
+.gallery__item-info {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 20px 20px 24px;
+  transform: translateY(8px);
+  transition: transform 0.3s var(--ease-out);
+  opacity: 0;
+}
+.gallery__item:hover .gallery__item-info {
+  opacity: 1;
+  transform: translateY(0);
+}
+.gallery__item-tag {
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+  margin-bottom: 4px;
+}
+.gallery__item-title {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--c-white);
+}
+
+/* =========================================================
+   PRESSUPOST FORM
+   ========================================================= */
+.budget {
+  background: var(--c-white);
+}
+.budget__layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 80px;
+  align-items: start;
+}
+.budget__info {}
+.budget__info-items {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 2rem;
+}
+.budget__info-item {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.budget__info-icon {
+  width: 40px; height: 40px;
+  background: var(--c-bg);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--c-gold);
+}
+.budget__info-icon svg { width: 20px; height: 20px; }
+.budget__info-label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--c-navy);
+  margin-bottom: 4px;
+}
+.budget__info-desc {
+  font-size: 0.8125rem;
+  color: var(--c-text-sec);
+  font-weight: 300;
+}
+
+.form {}
+.form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.form__field--full { grid-column: 1 / -1; }
+.form__label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--c-text-sec);
+  text-transform: uppercase;
+}
+.form__input,
+.form__select,
+.form__textarea {
+  padding: 12px 14px;
+  font-family: var(--f-sans);
+  font-size: 0.9375rem;
+  color: var(--c-text);
+  background: var(--c-bg);
+  border: 1px solid var(--c-border-md);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color 0.2s;
+  width: 100%;
+  appearance: none;
+}
+.form__input:focus,
+.form__select:focus,
+.form__textarea:focus {
+  border-color: var(--c-gold);
+}
+.form__textarea { min-height: 120px; resize: vertical; }
+
+/* Drop zone */
+.drop-zone {
+  border: 1px dashed var(--c-border-md);
+  border-radius: var(--radius-sm);
+  padding: 32px 24px;
+  text-align: center;
+  background: var(--c-bg);
+  transition: border-color 0.2s, background 0.2s;
+  cursor: pointer;
+}
+.drop-zone:hover,
+.drop-zone.drag-over {
+  border-color: var(--c-gold);
+  background: rgba(204,21,32,0.04);
+}
+.drop-zone svg {
+  width: 32px; height: 32px;
+  color: var(--c-metal);
+  margin: 0 auto 12px;
+}
+.drop-zone__title {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--c-navy);
+  margin-bottom: 4px;
+}
+.drop-zone__sub {
+  font-size: 0.75rem;
+  color: var(--c-metal);
+}
+.drop-zone__formats {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.drop-zone__fmt {
+  padding: 3px 8px;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  border: 1px solid var(--c-border-md);
+  border-radius: 2px;
+  color: var(--c-metal);
+}
+
+/* =========================================================
+   CONTACT / FOOTER
+   ========================================================= */
+.contact {
+  background: var(--c-navy);
+  padding: 80px 0 0;
+}
+.contact__grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 48px;
+  padding-bottom: 64px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.contact__brand {}
+.contact__brand-name {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--c-white);
+  margin-bottom: 4px;
+}
+.contact__brand-sub {
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-metal);
+  margin-bottom: 20px;
+}
+.contact__brand-desc {
+  font-size: 0.875rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.75;
+}
+.contact__col-title {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+  margin-bottom: 20px;
+}
+.contact__links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.contact__link {
+  font-size: 0.875rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.5);
+  transition: color 0.2s;
+}
+.contact__link:hover { color: var(--c-white); }
+
+.contact__address {
+  font-size: 0.875rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.8;
+}
+.contact__address strong {
+  font-weight: 500;
+  color: rgba(255,255,255,0.75);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.contact__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+}
+.contact__copy {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.3);
+}
+.contact__bar-links {
+  display: flex;
+  gap: 1.5rem;
+}
+.contact__bar-link {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.3);
+  transition: color 0.2s;
+}
+.contact__bar-link:hover { color: rgba(255,255,255,0.6); }
+
+/* =========================================================
+   SCROLL REVEAL
+   ========================================================= */
+/* =========================================================
+   PAGE LOADER
+   ========================================================= */
+#page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #0D0D0D;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+#page-loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.loader__logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: loaderFadeUp 0.6s 0.1s var(--ease-out) forwards;
+}
+.loader__logo-wrap img {
+  height: 56px;
+  width: 56px;
+  object-fit: contain;
+}
+.loader__logo-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.loader__logo-main {
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: #F0F0F0;
+  letter-spacing: 0.04em;
+}
+.loader__logo-main span { color: #CC1520; font-weight: 600; }
+.loader__logo-sub {
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+}
+.loader__bar-wrap {
+  width: 180px;
+  height: 1px;
+  background: rgba(255,255,255,0.1);
+  overflow: hidden;
+  opacity: 0;
+  animation: loaderFadeUp 0.4s 0.4s ease forwards;
+}
+.loader__bar {
+  height: 100%;
+  width: 0%;
+  background: #CC1520;
+  animation: loaderProgress 1.1s 0.5s var(--ease-out) forwards;
+}
+@keyframes loaderFadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes loaderProgress {
+  to { width: 100%; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+/* =========================================================
+   HAMBURGER
+   ========================================================= */
+.nav__burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px; height: 36px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  z-index: 110;
+}
+.nav__burger span {
+  display: block;
+  width: 100%; height: 2px;
+  background: var(--c-white);
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+.nav__burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav__burger.open span:nth-child(2) { opacity: 0; }
+.nav__burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* =========================================================
+   MOBILE MENU OVERLAY
+   ========================================================= */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 105;
+  background: rgba(13,13,13,0.98);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 80px 24px 40px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu__links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  list-style: none;
+}
+.mobile-menu__link {
+  font-size: 1.5rem;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.85);
+  transition: color 0.2s;
+}
+.mobile-menu__link:hover { color: var(--c-gold); }
+.mobile-menu__lang {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.mobile-menu__cta {
+  margin-top: 0.5rem;
+  padding: 14px 36px;
+  font-size: 0.85rem;
+}
+
+/* =========================================================
+   RESPONSIVE — TABLET 1024px
+   ========================================================= */
+@media (max-width: 1024px) {
+  .container { padding-left: 24px; padding-right: 24px; }
+  .intro__inner { grid-template-columns: 1fr; gap: 40px; }
+  .intro__divider { display: none; }
+  .budget__layout { grid-template-columns: 1fr; gap: 48px; }
+  .contact__grid { grid-template-columns: 1fr 1fr; }
+  .gallery__item--lg { grid-column: span 7; }
+  .gallery__item--md { grid-column: span 5; }
+  .gallery__item--sm { grid-column: span 6; }
+  .caps__grid { grid-template-columns: repeat(2, 1fr); }
+  .maq__grid { grid-template-columns: repeat(2, 1fr); }
+  .nav__actions .btn { display: none; }
+}
+
+/* =========================================================
+   RESPONSIVE — MOBILE 768px
+   ========================================================= */
+@media (max-width: 768px) {
+  :root { --nav-h: 60px; }
+  .nav__links { display: none; }
+  .nav__burger { display: flex; }
+  .nav__actions { border-left: none; padding-left: 0; gap: 0.5rem; }
+  .nav__actions .btn { display: none; }
+  .nav__logo img { height: 36px; width: 36px; }
+  .nav__logo-sub { display: none; }
+
+  .section { padding: 56px 0; }
+
+  .hero__content { padding-top: 40px; }
+  .hero__stats-inner { grid-template-columns: repeat(2, 1fr); }
+  .hero__stat-num { font-size: 1.6rem; }
+
+  .caps__grid { grid-template-columns: 1fr; }
+  .cap-card__image { height: 200px; }
+
+  .maq__grid { grid-template-columns: 1fr; }
+  .maq__filters { flex-wrap: wrap; gap: 6px; }
+
+  .timeline__track { display: none; }
+  .timeline__item { grid-template-columns: 36px 1fr; gap: 0; }
+  .timeline__item:nth-child(even) .timeline__content,
+  .timeline__item:nth-child(odd)  .timeline__content { grid-column: 2; }
+  .timeline__item:nth-child(even) .timeline__dot,
+  .timeline__item:nth-child(odd)  .timeline__dot { grid-column: 1; }
+  .timeline__empty { display: none; }
+
+  .gallery__grid { grid-template-columns: 1fr 1fr; }
+  .gallery__item--lg,
+  .gallery__item--md,
+  .gallery__item--sm { grid-column: span 1; grid-row: span 1; }
+
+  .budget__layout { grid-template-columns: 1fr; gap: 40px; }
+  .form__row { grid-template-columns: 1fr; }
+
+  .contact__grid { grid-template-columns: 1fr 1fr; }
+  .contact__bar { flex-direction: column; gap: 12px; text-align: center; }
+  .contact__bar-links { justify-content: center; }
+}
+
+/* =========================================================
+   RESPONSIVE — MOBILE PETIT 480px
+   ========================================================= */
+@media (max-width: 480px) {
+  .container { padding-left: 16px; padding-right: 16px; }
+  .section { padding: 48px 0; }
+
+  .t-display { font-size: 1.9rem; }
+  .t-h1 { font-size: 1.5rem; }
+
+  .hero__stats-inner { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .hero__stat-num { font-size: 1.4rem; }
+  .hero__actions { flex-direction: column; gap: 10px; }
+  .hero__actions .btn { width: 100%; justify-content: center; }
+
+  .gallery__grid { grid-template-columns: 1fr; }
+  .gallery__item--lg,
+  .gallery__item--md,
+  .gallery__item--sm { grid-column: span 1; grid-row: span 1; }
+
+  .contact__grid { grid-template-columns: 1fr; }
+
+  #scroll-top { bottom: 16px; right: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     NAVIGATION
+     ========================================================= -->
+<!-- =========================================================
+     PAGE LOADER
+     ========================================================= -->
+<div id="page-loader" role="status" aria-label="Carregant...">
+  <div class="loader__logo-wrap">
+    <img src="assets/LOGO-NOU.PNG.png" alt="ALDA">
+    <div class="loader__logo-text">
+      <div class="loader__logo-main"><span>ALDA</span> S.L.</div>
+      <div class="loader__logo-sub">Mecanitzats &amp; Serveis</div>
+    </div>
+  </div>
+  <div class="loader__bar-wrap">
+    <div class="loader__bar"></div>
+  </div>
+</div>
+
+<nav class="nav" id="nav" role="navigation" aria-label="Navegació principal">
+  <div class="container">
+    <div class="nav__inner">
+
+      <a href="#" onclick="return false;" class="nav__logo" style="cursor:default;" aria-label="ALDA Mecanitzats">
+        <img src="assets/LOGO-NOU.PNG.png" alt="ALDA Mecanitzats">
+        <div style="display:flex;flex-direction:column;gap:1px;">
+          <span class="nav__logo-main"><span class="nav__logo-accent">ALDA</span> S.L.</span>
+          <span class="nav__logo-sub">Mecanitzats &amp; Serveis</span>
+        </div>
+      </a>
+
+      <ul class="nav__links" role="list">
+        <li><a href="#capacitats" class="nav__link" data-i18n="nav-cap">Capacitats</a></li>
+        <li><a href="#maquinaria" class="nav__link" data-i18n="nav-maq">Maquinària</a></li>
+        <li><a href="#projectes" class="nav__link" data-i18n="nav-proj">Projectes</a></li>
+        <li><a href="#proces" class="nav__link" data-i18n="nav-proc">Procés</a></li>
+        <li><a href="#contacte" class="nav__link" data-i18n="nav-cont">Contacte</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <div class="nav__lang" role="group" aria-label="Idioma">
+          <button class="nav__lang-btn active" data-lang="CA">CA</button>
+          <button class="nav__lang-btn" data-lang="ES">ES</button>
+          <button class="nav__lang-btn" data-lang="EN">EN</button>
+        </div>
+        <a href="#contacte" class="btn btn--primary" style="padding: 10px 22px; font-size: 0.7rem;" data-i18n="nav-cta">
+          Contactar amb nosaltres
+        </a>
+        <button class="nav__burger" id="nav-burger" aria-label="Menú" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</nav>
+
+<!-- =========================================================
+     HERO
+     ========================================================= -->
+<section class="hero" aria-label="Portada principal">
+
+  <!-- Vídeo de fons CNC -->
+  <div class="hero__video-wrap" style="position:absolute;inset:0;z-index:1;overflow:hidden;">
+    <video autoplay muted loop playsinline
+      style="position:absolute;top:50%;left:50%;width:100%;height:100%;min-width:100%;min-height:100%;object-fit:cover;transform:translate(-50%,-50%);opacity:0.72;">
+      <source src="assets/fons.mp4.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="hero__overlay"></div>
+  <div class="hero__grid"></div>
+
+  <div class="container">
+    <div class="hero__content">
+
+      <div class="hero__eyebrow">
+        <span class="hero__eyebrow-line"></span>
+        <span data-i18n="hero-eyebrow">Mecanitzats i Serveis ALDA SL</span>
+      </div>
+
+      <h1 class="t-display hero__title" data-i18n-html="hero-title">
+        Mecanització de precisió<br>
+        <strong>per a la indústria</strong>
+      </h1>
+
+      <p class="hero__subtitle" data-i18n="hero-sub">
+        Fabricació de peces, recanvis i solucions mecàniques
+        amb els més alts estàndards de qualitat tècnica.
+      </p>
+
+      <div class="hero__actions">
+        <a href="#contacte" class="btn btn--primary">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/></svg>
+          <span data-i18n="hero-btn1">Contactar amb nosaltres</span>
+        </a>
+        <a href="#capacitats" class="btn btn--outline">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z"/></svg>
+          <span data-i18n="hero-btn2">Veure capacitats</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Stats bar -->
+  <div class="hero__stats">
+    <div class="container">
+      <div class="hero__stats-inner">
+        <div class="hero__stat">
+          <div class="hero__stat-num">+20<span>anys</span></div>
+          <div class="hero__stat-label" data-i18n="stat-1-lbl">d'experiència en mecanització</div>
+        </div>
+        <div class="hero__stat">
+          <div class="hero__stat-num">±0,002 <span>mm</span></div>
+          <div class="hero__stat-label" data-i18n="stat-2-lbl">toleràncies de precisió</div>
+        </div>
+        <div class="hero__stat">
+          <div class="hero__stat-num">7<span data-i18n="stat-3-unit">serveis</span></div>
+          <div class="hero__stat-label" data-i18n="stat-3-lbl">torn, fresat, soldadura i més</div>
+        </div>
+        <div class="hero__stat">
+          <div class="hero__stat-num">24<span>h</span></div>
+          <div class="hero__stat-label" data-i18n="stat-4-lbl">resposta garantida</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="hero__scroll" aria-hidden="true">
+    <span>Scroll</span>
+    <div class="hero__scroll-line"></div>
+  </div>
+
+</section>
+
+<!-- =========================================================
+     INTRO STRIP
+     ========================================================= -->
+<section class="intro">
+  <div class="container">
+    <div class="intro__inner">
+      <div>
+        <p class="intro__tagline reveal" data-i18n-html="intro-tag">
+          Torn, fresat, soldadura<br>
+          i molts més serveis <em>a mesura</em><br>
+          des de Sant Fruitós de Bages.
+        </p>
+      </div>
+      <div class="intro__divider" aria-hidden="true"></div>
+      <div class="reveal">
+        <p class="intro__body" data-i18n="intro-body1">
+          Som una empresa familiar fundada el 2015, però amb més de vint anys d'experiència
+          en el sector de la mecanització. Oferim reparacions, manteniments, muntatges,
+          utillatges, remeses i peces úniques, adaptant-nos a qualsevol necessitat que
+          precisin els nostres clients.
+        </p>
+        <p class="intro__body" style="margin-top:1rem;" data-i18n="intro-body2">
+          Disposem de maquinària per mecanitzar tant en torn com en fresadores, centres
+          de mecanitzat, roscadores, trepants, entalladores i maquinària per soldar.
+          El nostre ferm compromís: màxima qualitat, honestedat i confiança.
+        </p>
+        <div class="intro__certs">
+          <div class="intro__cert">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z"/></svg>
+            <span>ISO 9001:2015</span>
+          </div>
+          <div class="intro__cert">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17 17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 1 1-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 0 0 4.486-6.336l-3.276 3.277a3.004 3.004 0 0 1-2.25-2.25l3.276-3.276a4.5 4.5 0 0 0-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437 1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008Z"/></svg>
+            <span>Metrologia 3D</span>
+          </div>
+          <div class="intro__cert">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5M9 11.25v1.5M12 9v3.75m3-6v6"/></svg>
+            <span>Programació CAM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     CAPACITATS
+     ========================================================= -->
+<section class="section section--bg" id="capacitats">
+  <div class="container">
+    <header class="section__header reveal">
+      <span class="section__label" data-i18n="cap-label">Capacitats tècniques</span>
+      <span class="gold-line"></span>
+      <h2 class="t-h1 section__title" data-i18n="cap-title">Serveis de mecanització</h2>
+      <p class="section__desc" data-i18n="cap-desc">
+        Tecnologia avançada i expertesa tècnica per a la fabricació de
+        peces de la màxima precisió.
+      </p>
+    </header>
+  </div>
+
+  <div class="caps__grid">
+
+    <!-- Tornejat -->
+    <div class="cap-card reveal">
+      <div class="cap-card__image">
+        <video autoplay muted loop playsinline><source src="assets/tornejat.mp4.mp4" type="video/mp4"></video>
+        <div class="cap-card__image-overlay"></div>
+        <span class="cap-card__num">01</span>
+      </div>
+      <div class="cap-card__body">
+        <svg class="cap-card__icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
+        <h3 class="cap-card__title" data-i18n="cap-1-title">Tornejat CNC</h3>
+        <p class="cap-card__desc" data-i18n="cap-1-desc">Torns de control numèric d'alta precisió per a la fabricació de peces de revolució. Diàmetres fins a 500mm, toleràncies de ±0,005mm.</p>
+        <a href="#contacte" class="cap-card__link">
+          <span data-i18n="cap-1-link">Més informació</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Fresat -->
+    <div class="cap-card reveal">
+      <div class="cap-card__image">
+        <video autoplay muted loop playsinline><source src="assets/fresat.mp4.mp4" type="video/mp4"></video>
+        <div class="cap-card__image-overlay"></div>
+        <span class="cap-card__num">02</span>
+      </div>
+      <div class="cap-card__body">
+        <svg class="cap-card__icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17 17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 1 1-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 0 0 4.486-6.336l-3.276 3.277a3.004 3.004 0 0 1-2.25-2.25l3.276-3.276a4.5 4.5 0 0 0-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437 1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008Z"/></svg>
+        <h3 class="cap-card__title" data-i18n="cap-2-title">Fresat 3, 4 i 5 eixos</h3>
+        <p class="cap-card__desc" data-i18n="cap-2-desc">Centres de mecanitzat verticals i horitzontals amb capacitat de 5 eixos simultanis per a geometries complexes i superfícies de forma lliure.</p>
+        <a href="#contacte" class="cap-card__link">
+          <span data-i18n="cap-2-link">Més informació</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Fabricació de peces -->
+    <div class="cap-card reveal">
+      <div class="cap-card__image">
+        <video autoplay muted loop playsinline><source src="assets/fabricacio.mp4.mp4" type="video/mp4"></video>
+        <div class="cap-card__image-overlay"></div>
+        <span class="cap-card__num">03</span>
+      </div>
+      <div class="cap-card__body">
+        <svg class="cap-card__icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75 2.25 12l4.179 2.25m0-4.5 5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0 4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0-5.571 3-5.571-3"/></svg>
+        <h3 class="cap-card__title" data-i18n="cap-3-title">Fabricació de peces</h3>
+        <p class="cap-card__desc" data-i18n="cap-3-desc">Producció de peces unitàries i sèries curtes o mitjanes. Des del plànol o model 3D fins a la peça acabada i verificada dimensionalment.</p>
+        <a href="#contacte" class="cap-card__link">
+          <span data-i18n="cap-3-link">Més informació</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Reparació -->
+    <div class="cap-card reveal">
+      <div class="cap-card__image">
+        <video autoplay muted loop playsinline><source src="assets/reparacio.mp4.mp4" type="video/mp4"></video>
+        <div class="cap-card__image-overlay"></div>
+        <span class="cap-card__num">04</span>
+      </div>
+      <div class="cap-card__body">
+        <svg class="cap-card__icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+        <h3 class="cap-card__title" data-i18n="cap-4-title">Reparació industrial</h3>
+        <p class="cap-card__desc" data-i18n="cap-4-desc">Reproducció de peces fora de catàleg, reparació de components desgastats i fabricació urgent de recanvis per a minimitzar aturades de producció.</p>
+        <a href="#contacte" class="cap-card__link">
+          <span data-i18n="cap-4-link">Més informació</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Utillatges -->
+    <div class="cap-card reveal">
+      <div class="cap-card__image">
+        <video autoplay muted loop playsinline><source src="assets/utillatges.mp4.mp4" type="video/mp4"></video>
+        <div class="cap-card__image-overlay"></div>
+        <span class="cap-card__num">05</span>
+      </div>
+      <div class="cap-card__body">
+        <svg class="cap-card__icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5M9 11.25v1.5M12 9v3.75m3-6v6"/></svg>
+        <h3 class="cap-card__title" data-i18n="cap-5-title">Utillatges i fixacions</h3>
+        <p class="cap-card__desc" data-i18n="cap-5-desc">Disseny i fabricació d'utillatges de mecanitzat, fixacions, plantilles i dispositius d'inspecció a mida per a optimitzar processos productius.</p>
+        <a href="#contacte" class="cap-card__link">
+          <span data-i18n="cap-5-link">Més informació</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Soldadura -->
+    <div class="cap-card reveal">
+      <div class="cap-card__image">
+        <video autoplay muted loop playsinline><source src="assets/soldadura.mp4.mp4" type="video/mp4"></video>
+        <div class="cap-card__image-overlay"></div>
+        <span class="cap-card__num">06</span>
+      </div>
+      <div class="cap-card__body">
+        <svg class="cap-card__icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0 1 12 21 8.25 8.25 0 0 1 6.038 7.047 8.287 8.287 0 0 0 9 9.601a8.983 8.983 0 0 1 3.361-6.867 8.21 8.21 0 0 0 3 2.48Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3.75 3.75 0 0 0 .495-7.468 5.99 5.99 0 0 0-1.925 3.547 5.975 5.975 0 0 1-2.133-1.001A3.75 3.75 0 0 0 12 18Z"/></svg>
+        <h3 class="cap-card__title" data-i18n="cap-6-title">Soldadura i conjunts</h3>
+        <p class="cap-card__desc" data-i18n="cap-6-desc">Soldadura TIG, MIG i elèctrica per a estructures metàl·liques, conjunts soldats i posterior mecanitzat de precisió sobre l'estructura acabada.</p>
+        <a href="#contacte" class="cap-card__link">
+          <span data-i18n="cap-6-link">Més informació</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =========================================================
+     TRUST BAR
+     ========================================================= -->
+<div class="trust" aria-label="Missatge de confiança">
+  <div class="container">
+    <p class="trust__text" data-i18n-html="trust-text">
+      <strong>Precisió. Fiabilitat. Experiència.</strong>
+      — Cada peça que surt del nostre taller és el resultat d'un procés
+      rigorós de fabricació i control dimensional.
+    </p>
+  </div>
+</div>
+
+<!-- =========================================================
+     MAQUINARIA
+     ========================================================= -->
+<section class="section section--light" id="maquinaria">
+  <div class="container">
+    <header class="section__header reveal">
+      <span class="section__label" data-i18n="maq-label">Parc de maquinària</span>
+      <span class="gold-line"></span>
+      <h2 class="t-h1 section__title" data-i18n="maq-title">Equipament tècnic</h2>
+      <p class="section__desc" data-i18n="maq-desc">Maquinària d'última generació per a garantir precisió, repetibilitat i capacitat de producció.</p>
+    </header>
+
+    <div class="maq__filters reveal" data-filter-group="maq">
+      <button class="filter-btn active" data-filter="all" data-i18n="maq-filter-all">Tots</button>
+      <button class="filter-btn" data-filter="torn-cnc" data-i18n="maq-filter-torn">Torns CNC</button>
+      <button class="filter-btn" data-filter="fresat" data-i18n="maq-filter-fresat">Centres de fresat</button>
+      <button class="filter-btn" data-filter="control" data-i18n="maq-filter-control">Control dimensional</button>
+      <button class="filter-btn" data-filter="auxiliar" data-i18n="maq-filter-aux">Auxiliar</button>
+    </div>
+
+    <div class="maq__grid">
+
+      <div class="maq-card reveal" data-cat="fresat">
+        <div class="maq-card__image">
+          <img src="assets/FRESADORA.jpg" alt="Centre de fresat CNC" loading="lazy">
+          <span class="maq-card__badge">CNC</span>
+        </div>
+        <div class="maq-card__body">
+          <h3 class="maq-card__title">Centre de fresat vertical</h3>
+          <p class="maq-card__model">DMG MORI DMU 50 · 5 eixos</p>
+          <div class="maq-card__specs">
+            <div class="maq-card__spec-item">
+              <div class="maq-card__spec-label">Recorregut X/Y/Z</div>
+              <div class="maq-card__spec-val">500/450/400 mm</div>
+            </div>
+            <div class="maq-card__spec-item">
+              <div class="maq-card__spec-label">Velocitat broquet</div>
+              <div class="maq-card__spec-val">18.000 rpm</div>
+            </div>
+            <div class="maq-card__spec-item">
+              <div class="maq-card__spec-label">Precisió posicionament</div>
+              <div class="maq-card__spec-val">±0,004 mm</div>
+            </div>
+            <div class="maq-card__spec-item">
+              <div class="maq-card__spec-label">Materials</div>
+              <div class="maq-card__spec-val">Acer, Al, Ti, Inconel</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="maq-card reveal" data-cat="torn-cnc">
+        <div class="maq-card__image">
+          <img src="assets/torncnc.jpg" alt="Torn CNC de precisió" loading="lazy">
+          <span class="maq-card__badge">CNC</span>
+        </div>
+        <div class="maq-card__body">
+          <h3 class="maq-card__title">Torn CNC de precisió</h3>
+          <p class="maq-card__model">Mazak Nexus 350 · 2 eixos</p>
+          <div class="maq-card__specs">
+            <div class="maq-card__spec-item">
+              <div class="maq-card__spec-label">Diàmetre màx.</div>
+              <div class="maq-card__spec-val">Ø 350 mm</div>
+            </div>
+            <div class="maq-card__spec-item">
+              <div class="maq-card__spec-label">Longitud màx.</div>
+              <div class="maq-card__spec-val">1.000 mm</div>
+            </div>
+            <div class="maq-card__spec-item">
+              <div class="maq-card__spec-label">Precisió repetibilitat</div>
+              <div class="maq-card__spec-val">±0,003 mm</div>
+            </div>
+            <div class="maq-card__spec-item">
+              <div class="maq-card__spec-label">Velocitat broquet</div>
+              <div class="maq-card__spec-val">4.000 rpm</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="maq-card reveal" data-cat="control">
+        <div class="maq-card__image">
+          <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=600&q=80&fit=crop&crop=center" alt="CMM Metrologia 3D" loading="lazy">
+          <span class="maq-card__badge">QC</span>
+        </div>
+        <div class="maq-card__body">
+          <h3 class="maq-card__title">Màquina mesurant CMM</h3>
+          <p class="maq-card__model">Zeiss Contura · Metrologia 3D</p>
+          <div class="maq-card__specs">
+            <div class="maq-card__spec-item">
+              <div class="maq-card__spec-label">Volum de mesura</div>
+              <div class="maq-card__spec-val">700×1000×600 mm</div>
+            </div>
+            <div class="maq-card__spec-item">
+              <div class="maq-card__spec-label">Resolució</div>
+              <div class="maq-card__spec-val">0,0001 mm</div>
+            </div>
+            <div class="maq-card__spec-item">
+              <div class="maq-card__spec-label">Incertesa</div>
+              <div class="maq-card__spec-val">1,9 + L/333 µm</div>
+            </div>
+            <div class="maq-card__spec-item">
+              <div class="maq-card__spec-label">Software</div>
+              <div class="maq-card__spec-val">Calypso / GD&T</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     PROJECTES
+     ========================================================= -->
+<section class="section section--bg" id="projectes">
+  <div class="container">
+    <header class="section__header reveal">
+      <span class="section__label" data-i18n="proj-label">Experiència i sectors</span>
+      <span class="gold-line"></span>
+      <h2 class="t-h1 section__title" data-i18n="proj-title">Projectes realitzats</h2>
+    </header>
+
+    <div class="maq__filters reveal" data-filter-group="gallery">
+      <button class="filter-btn active" data-filter="all" data-i18n="proj-filter-all">Tots</button>
+      <button class="filter-btn" data-filter="alimentacio" data-i18n="proj-filter-ali">Alimentació</button>
+      <button class="filter-btn" data-filter="packaging" data-i18n="proj-filter-pack">Packaging</button>
+      <button class="filter-btn" data-filter="automocio" data-i18n="proj-filter-auto">Automoció</button>
+      <button class="filter-btn" data-filter="maquinaria" data-i18n="proj-filter-maq">Maquinària</button>
+      <button class="filter-btn" data-filter="energia" data-i18n="proj-filter-en">Energia</button>
+    </div>
+
+    <div class="gallery__grid reveal" id="gallery-grid">
+      <div class="gallery__item gallery__item--lg" data-cat="maquinaria" data-img="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=1600&q=90" data-title="Cos de vàlvula — Acer inoxidable 316L" data-tag="Maquinària industrial">
+        <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=900&q=85&fit=crop&crop=center" alt="Peça mecanitzada complexa" loading="lazy">
+        <div class="gallery__item-overlay"></div>
+        <div class="gallery__item-info">
+          <div class="gallery__item-tag">Maquinària industrial</div>
+          <div class="gallery__item-title">Cos de vàlvula en acer inoxidable 316L</div>
+        </div>
+      </div>
+      <div class="gallery__item gallery__item--md" data-cat="automocio" data-img="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=1600&q=90" data-title="Eix de transmissió — Acer 42CrMo4" data-tag="Automoció">
+        <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=700&q=82&fit=crop&crop=entropy" alt="Tornejat de precisió en torn CNC" loading="lazy">
+        <div class="gallery__item-overlay"></div>
+        <div class="gallery__item-info">
+          <div class="gallery__item-tag">Automoció</div>
+          <div class="gallery__item-title">Eix de transmissió</div>
+        </div>
+      </div>
+      <div class="gallery__item gallery__item--md" data-cat="alimentacio" data-img="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=90" data-title="Conjunt dosificador — AISI 304" data-tag="Alimentació">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=82&fit=crop&crop=center" alt="Tall de metall amb encenalls" loading="lazy">
+        <div class="gallery__item-overlay"></div>
+        <div class="gallery__item-info">
+          <div class="gallery__item-tag">Alimentació</div>
+          <div class="gallery__item-title">Conjunt dosificador AISI 304</div>
+        </div>
+      </div>
+      <div class="gallery__item gallery__item--sm" data-cat="energia" data-img="https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?w=1600&q=90" data-title="Brida d'alta pressió — Acer F316" data-tag="Energia">
+        <img src="https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?w=500&q=82&fit=crop&crop=center" alt="Rectificat i acabat de superfícies" loading="lazy">
+        <div class="gallery__item-overlay"></div>
+        <div class="gallery__item-info">
+          <div class="gallery__item-tag">Energia</div>
+          <div class="gallery__item-title">Brida d'alta pressió</div>
+        </div>
+      </div>
+      <div class="gallery__item gallery__item--sm" data-cat="packaging" data-img="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=1600&q=90" data-title="Utillatge d'emmotllament — Alumini 7075" data-tag="Packaging">
+        <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=500&q=82&fit=crop&crop=bottom" alt="Interior de centre de fresat CNC" loading="lazy">
+        <div class="gallery__item-overlay"></div>
+        <div class="gallery__item-info">
+          <div class="gallery__item-tag">Packaging</div>
+          <div class="gallery__item-title">Utillatge d'emmotllament</div>
+        </div>
+      </div>
+      <div class="gallery__item gallery__item--sm" data-cat="maquinaria" data-img="https://images.unsplash.com/photo-1536240478700-b869ad10e128?w=1600&q=90" data-title="Porta-eines 5 eixos — Acer tool steel" data-tag="Maquinària">
+        <img src="https://images.unsplash.com/photo-1536240478700-b869ad10e128?w=500&q=82&fit=crop&crop=center" alt="Soldadura de conjunt metàl·lic" loading="lazy">
+        <div class="gallery__item-overlay"></div>
+        <div class="gallery__item-info">
+          <div class="gallery__item-tag">Maquinària</div>
+          <div class="gallery__item-title">Porta-eines 5 eixos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     PROCÉS — TIMELINE
+     ========================================================= -->
+<section class="section section--dark" id="proces">
+  <div class="container">
+    <header class="section__header section__header--center reveal">
+      <span class="section__label" data-i18n="proc-label">Com treballem</span>
+      <span class="gold-line"></span>
+      <h2 class="t-h1 section__title" data-i18n="proc-title">Procés de treball</h2>
+    </header>
+
+    <div class="timeline">
+      <div class="timeline__track" aria-hidden="true"></div>
+      <div class="timeline__items">
+
+        <div class="timeline__item">
+          <div class="timeline__empty"></div>
+          <div class="timeline__dot">
+            <div class="timeline__dot-inner">01</div>
+          </div>
+          <div class="timeline__content reveal">
+            <div class="timeline__step-label" data-i18n="proc-1-lbl">Fase 1</div>
+            <h3 class="timeline__step-title" data-i18n="proc-1-title">Recepció de plànols</h3>
+            <p class="timeline__step-desc" data-i18n="proc-1-desc">Acceptem PDF, DWG, DXF, STEP, STP i IGES. Estudi inicial dels requeriments geomètrics, toleràncies i materials especificats.</p>
+          </div>
+        </div>
+
+        <div class="timeline__item">
+          <div class="timeline__content reveal">
+            <div class="timeline__step-label" data-i18n="proc-2-lbl">Fase 2</div>
+            <h3 class="timeline__step-title" data-i18n="proc-2-title">Estudi tècnic</h3>
+            <p class="timeline__step-desc" data-i18n="proc-2-desc">Anàlisi de viabilitat, selecció d'estratègia de mecanitzat, programació CAM i definició dels controls de qualitat necessaris.</p>
+          </div>
+          <div class="timeline__dot">
+            <div class="timeline__dot-inner">02</div>
+          </div>
+          <div class="timeline__empty"></div>
+        </div>
+
+        <div class="timeline__item">
+          <div class="timeline__empty"></div>
+          <div class="timeline__dot">
+            <div class="timeline__dot-inner">03</div>
+          </div>
+          <div class="timeline__content reveal">
+            <div class="timeline__step-label" data-i18n="proc-3-lbl">Fase 3</div>
+            <h3 class="timeline__step-title" data-i18n="proc-3-title">Pressupost detallat</h3>
+            <p class="timeline__step-desc" data-i18n="proc-3-desc">Oferta clara amb desglossament de costos, terminis de fabricació i condicions tècniques. Resposta en menys de 48 hores per a comandes estàndard.</p>
+          </div>
+        </div>
+
+        <div class="timeline__item">
+          <div class="timeline__content reveal">
+            <div class="timeline__step-label" data-i18n="proc-4-lbl">Fase 4</div>
+            <h3 class="timeline__step-title" data-i18n="proc-4-title">Fabricació</h3>
+            <p class="timeline__step-desc" data-i18n="proc-4-desc">Mecanitzat en la nostra instal·lació amb maquinària CNC d'alta precisió, seguiment de l'ordre de fabricació i control intermedi de cotes crítiques.</p>
+          </div>
+          <div class="timeline__dot">
+            <div class="timeline__dot-inner">04</div>
+          </div>
+          <div class="timeline__empty"></div>
+        </div>
+
+        <div class="timeline__item">
+          <div class="timeline__empty"></div>
+          <div class="timeline__dot">
+            <div class="timeline__dot-inner">05</div>
+          </div>
+          <div class="timeline__content reveal">
+            <div class="timeline__step-label" data-i18n="proc-5-lbl">Fase 5</div>
+            <h3 class="timeline__step-title" data-i18n="proc-5-title">Control de qualitat</h3>
+            <p class="timeline__step-desc" data-i18n="proc-5-desc">Inspecció dimensional 3D amb CMM, verificació de tots els paràmetres especificats i emissió de certificat de conformitat si es requereix.</p>
+          </div>
+        </div>
+
+        <div class="timeline__item">
+          <div class="timeline__content reveal">
+            <div class="timeline__step-label" data-i18n="proc-6-lbl">Fase 6</div>
+            <h3 class="timeline__step-title" data-i18n="proc-6-title">Entrega</h3>
+            <p class="timeline__step-desc" data-i18n="proc-6-desc">Embalatge industrial adequat, documentació tècnica adjunta i gestió del transport. Possibilitat de recollida al taller o lliurament a les vostres instal·lacions.</p>
+          </div>
+          <div class="timeline__dot">
+            <div class="timeline__dot-inner">06</div>
+          </div>
+          <div class="timeline__empty"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     FORMULARI DE PRESSUPOST
+     ========================================================= -->
+<section class="section budget" id="pressupost">
+  <div class="container">
+    <div class="budget__layout">
+      <div class="budget__info reveal">
+        <span class="section__label" data-i18n="budget-label">Contacte tècnic</span>
+        <span class="gold-line"></span>
+        <h2 class="t-h1 section__title" data-i18n="budget-title">Sol·licitar pressupost</h2>
+        <p class="section__desc" data-i18n="budget-desc">
+          Envieu-nos la documentació tècnica i us respondrem en menys de 24 hores amb una oferta detallada.
+        </p>
+
+        <div class="budget__info-items">
+          <div class="budget__info-item">
+            <div class="budget__info-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+            </div>
+            <div>
+              <div class="budget__info-label" data-i18n="budget-info1-title">Resposta en 24 hores</div>
+              <div class="budget__info-desc" data-i18n="budget-info1-desc">Per a qualsevol consulta o aclariment sobre els nostres serveis.</div>
+            </div>
+          </div>
+          <div class="budget__info-item">
+            <div class="budget__info-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/></svg>
+            </div>
+            <div>
+              <div class="budget__info-label" data-i18n="budget-info2-title">Formats acceptats</div>
+              <div class="budget__info-desc" data-i18n="budget-info2-desc">PDF, DWG, DXF, STEP, STP, IGES i qualsevol format CAD estàndard.</div>
+            </div>
+          </div>
+          <div class="budget__info-item">
+            <div class="budget__info-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
+            </div>
+            <div>
+              <div class="budget__info-label" data-i18n="budget-info3-title">Confidencialitat garantida</div>
+              <div class="budget__info-desc" data-i18n="budget-info3-desc">Tota la documentació tècnica rebuda és tractada amb la màxima confidencialitat.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form class="form reveal" id="pressupost-form" novalidate>
+        <div class="form__row">
+          <div class="form__field">
+            <label class="form__label" for="f-nom" data-i18n="form-nom">Nom i cognoms</label>
+            <input class="form__input" type="text" id="f-nom" placeholder="Joan García">
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="f-empresa" data-i18n="form-empresa">Empresa</label>
+            <input class="form__input" type="text" id="f-empresa" placeholder="Empresa SL">
+          </div>
+        </div>
+        <div class="form__row">
+          <div class="form__field">
+            <label class="form__label" for="f-email" data-i18n="form-email">Correu electrònic</label>
+            <input class="form__input" type="email" id="f-email" placeholder="joan@empresa.com">
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="f-tel" data-i18n="form-tel">Telèfon</label>
+            <input class="form__input" type="tel" id="f-tel" placeholder="+34 93 000 00 00">
+          </div>
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="f-material" data-i18n="form-material">Material</label>
+          <select class="form__select" id="f-material">
+            <option value="">Seleccioneu material</option>
+            <option>Acer al carboni</option>
+            <option>Acer inoxidable (AISI 304 / 316)</option>
+            <option>Alumini</option>
+            <option>Llautó / Coure</option>
+            <option>Titani</option>
+            <option>Inconel / Superaleacions</option>
+            <option>Plàstic tècnic (PA, POM, PEEK)</option>
+            <option>Altres — especificar en notes</option>
+          </select>
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="f-notes" data-i18n="form-notes">Descripció tècnica</label>
+          <textarea class="form__textarea" id="f-notes" placeholder="Descriviu la peça, quantitats, toleràncies crítiques, acabats superficials, termini necessari..."></textarea>
+        </div>
+
+        <div class="form__field">
+          <label class="form__label" data-i18n="form-upload">Documentació tècnica</label>
+          <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-label="Arrossegueu fitxers o feu clic per seleccionar">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5"/></svg>
+            <div class="drop-zone__title" data-i18n="form-upload-title">Arrossegueu fitxers aquí</div>
+            <div class="drop-zone__sub" data-i18n="form-upload-sub">o feu clic per seleccionar</div>
+            <div class="drop-zone__formats">
+              <span class="drop-zone__fmt">PDF</span>
+              <span class="drop-zone__fmt">DWG</span>
+              <span class="drop-zone__fmt">DXF</span>
+              <span class="drop-zone__fmt">STEP</span>
+              <span class="drop-zone__fmt">STP</span>
+              <span class="drop-zone__fmt">IGES</span>
+            </div>
+          </div>
+          <input type="file" id="fileInput" multiple accept=".pdf,.dwg,.dxf,.step,.stp,.iges,.igs" style="display:none;">
+        </div>
+
+        <button type="submit" class="btn btn--primary" style="width:100%; justify-content:center; padding:16px;">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5"/></svg>
+          <span data-i18n="form-submit">Enviar sol·licitud de pressupost</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     FOOTER / CONTACTE
+     ========================================================= -->
+<footer class="contact" id="contacte">
+  <div class="container">
+    <div class="contact__grid">
+      <div class="contact__brand">
+        <img src="assets/logo-alda.png.png" alt="ALDA S.L. Mecanitzats &amp; Serveis"
+          style="height:64px;margin-bottom:16px;display:block;"
+          onerror="this.style.display='none'">
+        <div class="contact__brand-name">ALDA S.L. — Mecanitzats &amp; Serveis</div>
+        <div class="contact__brand-sub">Pol. Ind. Sant Isidre · Sant Fruitós de Bages</div>
+        <p class="contact__brand-desc">
+          Empresa familiar amb més de vint anys d'experiència en mecanització industrial.
+          Torn, fresat, soldadura, reparacions, utillatges i peces úniques.
+          Ens adaptem a qualsevol necessitat del client.
+        </p>
+      </div>
+
+      <div>
+        <div class="contact__col-title">Serveis</div>
+        <ul class="contact__links">
+          <li><a href="#" class="contact__link">Tornejat CNC</a></li>
+          <li><a href="#" class="contact__link">Fresat 3/4/5 eixos</a></li>
+          <li><a href="#" class="contact__link">Fabricació de peces</a></li>
+          <li><a href="#" class="contact__link">Reparació industrial</a></li>
+          <li><a href="#" class="contact__link">Utillatges</a></li>
+          <li><a href="#" class="contact__link">Soldadura</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="contact__col-title">Empresa</div>
+        <ul class="contact__links">
+          <li><a href="#" class="contact__link">Sobre nosaltres</a></li>
+          <li><a href="#" class="contact__link">Maquinària</a></li>
+          <li><a href="#" class="contact__link">Projectes</a></li>
+          <li><a href="#" class="contact__link">Qualitat</a></li>
+          <li><a href="#" class="contact__link">Contacte</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="contact__col-title">Contacte</div>
+        <address class="contact__address" style="font-style:normal;">
+          <strong>Adreça</strong>
+          Carrer Pica d'estats, 128<br>
+          Pol. Ind. Sant Isidre<br>
+          08272 Sant Fruitós de Bages<br>
+          Barcelona
+        </address>
+        <div style="margin-top:16px;">
+          <a href="tel:+34932749878" class="contact__link" style="display:block;margin-bottom:6px;">
+            93 274 98 78
+          </a>
+          <a href="tel:+34608237102" class="contact__link" style="display:block;margin-bottom:6px;">
+            608 23 71 02
+          </a>
+          <a href="mailto:info@mecalda.es" class="contact__link">
+            info@mecalda.es
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact__bar">
+      <span class="contact__copy">&copy; 2025 ALDA S.L. Mecanitzats i Serveis — Tots els drets reservats</span>
+      <nav class="contact__bar-links" aria-label="Peu de pàgina">
+        <a href="#" class="contact__bar-link">Avís legal</a>
+        <a href="#" class="contact__bar-link">Política de privacitat</a>
+        <a href="#" class="contact__bar-link">Cookies</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<!-- =========================================================
+     MOBILE MENU
+     ========================================================= -->
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Menú mòbil">
+  <ul class="mobile-menu__links">
+    <li><a href="#capacitats" class="mobile-menu__link" data-i18n="nav-cap">Capacitats</a></li>
+    <li><a href="#maquinaria" class="mobile-menu__link" data-i18n="nav-maq">Maquinària</a></li>
+    <li><a href="#projectes"  class="mobile-menu__link" data-i18n="nav-proj">Projectes</a></li>
+    <li><a href="#proces"     class="mobile-menu__link" data-i18n="nav-proc">Procés</a></li>
+    <li><a href="#contacte"   class="mobile-menu__link" data-i18n="nav-cont">Contacte</a></li>
+  </ul>
+  <div class="mobile-menu__lang">
+    <button class="nav__lang-btn" data-lang="CA">CA</button>
+    <button class="nav__lang-btn" data-lang="ES">ES</button>
+    <button class="nav__lang-btn" data-lang="EN">EN</button>
+  </div>
+  <a href="#contacte" class="btn btn--primary mobile-menu__cta" data-i18n="nav-cta">Contactar amb nosaltres</a>
+</div>
+
+<!-- =========================================================
+     LIGHTBOX
+     ========================================================= -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Visualitzador de projecte" style="display:none;position:fixed;inset:0;z-index:999;background:rgba(13,13,13,0.96);align-items:center;justify-content:center;flex-direction:column;gap:20px;padding:40px;">
+  <button id="lb-close" aria-label="Tancar" style="position:absolute;top:20px;right:28px;background:none;border:none;color:rgba(255,255,255,0.6);font-size:2rem;line-height:1;cursor:pointer;transition:color .2s;">&times;</button>
+  <div style="position:absolute;top:50%;left:20px;transform:translateY(-50%);">
+    <button id="lb-prev" aria-label="Anterior" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:white;width:44px;height:44px;border-radius:2px;font-size:1.25rem;cursor:pointer;transition:background .2s;">&#8592;</button>
+  </div>
+  <div style="position:absolute;top:50%;right:20px;transform:translateY(-50%);">
+    <button id="lb-next" aria-label="Següent" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:white;width:44px;height:44px;border-radius:2px;font-size:1.25rem;cursor:pointer;transition:background .2s;">&#8594;</button>
+  </div>
+  <img id="lb-img" src="" alt="" style="max-width:88vw;max-height:72vh;object-fit:contain;border-radius:2px;">
+  <div style="text-align:center;">
+    <div id="lb-tag" style="font-size:0.65rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#CC1520;margin-bottom:6px;"></div>
+    <div id="lb-title" style="font-size:1.0625rem;font-weight:300;color:rgba(255,255,255,0.88);"></div>
+  </div>
+</div>
+
+<!-- =========================================================
+     FORM SUCCESS OVERLAY
+     ========================================================= -->
+<div id="form-success" role="alert" style="display:none;position:fixed;inset:0;z-index:998;background:rgba(13,13,13,0.92);align-items:center;justify-content:center;">
+  <div style="background:#1A1A1A;border:1px solid rgba(204,21,32,0.3);border-radius:4px;padding:48px 56px;text-align:center;max-width:440px;">
+    <div style="width:52px;height:52px;border-radius:50%;background:rgba(204,21,32,0.12);border:1px solid #CC1520;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:1.4rem;color:#CC1520;">&#10003;</div>
+    <div style="font-size:1.25rem;font-weight:300;color:#F0F0F0;margin-bottom:10px;">Sol·licitud enviada</div>
+    <div style="font-size:0.875rem;color:rgba(255,255,255,0.48);line-height:1.7;margin-bottom:28px;">Hem rebut la vostra consulta.<br>Us respondrem en menys de 24 hores a <strong style="color:rgba(255,255,255,0.7);">info@mecalda.es</strong></div>
+    <button onclick="document.getElementById('form-success').style.display='none'" style="padding:12px 28px;background:#CC1520;color:white;border:none;border-radius:2px;font-size:0.8rem;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;cursor:pointer;">Tancar</button>
+  </div>
+</div>
+
+<!-- =========================================================
+     SCRIPTS
+     ========================================================= -->
+<script>
+/* Sempre comença des de dalt */
+history.scrollRestoration = 'manual';
+window.scrollTo(0, 0);
+
+gsap.registerPlugin(ScrollTrigger);
+
+/* =====================================================
+   PAGE LOADER
+   ===================================================== */
+(function() {
+  const loader = document.getElementById('page-loader');
+  if (!loader) return;
+  /* Amaga el loader després de 1.8s (barra completa) + 0.3s marge */
+  setTimeout(() => {
+    loader.classList.add('hidden');
+    /* Un cop fora, elimina del DOM per no bloquejar res */
+    loader.addEventListener('transitionend', () => loader.remove(), { once: true });
+  }, 1800);
+})();
+
+/* =====================================================
+   NAV — scroll state
+   ===================================================== */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+/* =====================================================
+   HERO — entrance animation
+   ===================================================== */
+const heroTl = gsap.timeline({ delay: 0.2 });
+heroTl
+  .to('.hero__eyebrow',  { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' })
+  .to('.hero__title',    { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out' }, '-=0.5')
+  .to('.hero__subtitle', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.5')
+  .to('.hero__actions',  { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, '-=0.4')
+  .to('.hero__stat',     { opacity: 1, duration: 0.6, stagger: 0.1, ease: 'power2.out' }, '-=0.2')
+  .to('.hero__scroll',   { opacity: 1, duration: 0.6 }, '-=0.3');
+
+/* =====================================================
+   SCROLL REVEALS
+   ===================================================== */
+gsap.utils.toArray('.reveal').forEach(el => {
+  gsap.to(el, {
+    opacity: 1, y: 0, duration: 0.9, ease: 'power3.out',
+    scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+  });
+});
+
+/* =====================================================
+   SMOOTH SCROLL — anchor links
+   ===================================================== */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href');
+    if (id === '#') return;
+    const target = document.querySelector(id);
+    if (target) {
+      e.preventDefault();
+      window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
+    }
+  });
+});
+
+/* =====================================================
+   FILTER BUTTONS — maquinaria + gallery
+   ===================================================== */
+document.querySelectorAll('[data-filter-group]').forEach(group => {
+  const groupId = group.dataset.filterGroup;
+  const isMaq   = groupId === 'maq';
+  const items   = isMaq
+    ? document.querySelectorAll('.maq__grid .maq-card')
+    : document.querySelectorAll('#gallery-grid .gallery__item');
+
+  group.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      group.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      items.forEach(item => {
+        const match = filter === 'all' || item.dataset.cat === filter;
+        item.style.transition = 'opacity 0.3s, transform 0.3s';
+        item.style.opacity    = match ? '1' : '0.15';
+        item.style.transform  = match ? 'scale(1)' : 'scale(0.97)';
+        item.style.pointerEvents = match ? '' : 'none';
+      });
+    });
+  });
+});
+
+/* =====================================================
+   LIGHTBOX — gallery
+   ===================================================== */
+const lb        = document.getElementById('lightbox');
+const lbImg     = document.getElementById('lb-img');
+const lbTitle   = document.getElementById('lb-title');
+const lbTag     = document.getElementById('lb-tag');
+const lbClose   = document.getElementById('lb-close');
+const lbPrev    = document.getElementById('lb-prev');
+const lbNext    = document.getElementById('lb-next');
+let lbItems     = [];
+let lbCurrent   = 0;
+
+function buildLbList() {
+  lbItems = Array.from(document.querySelectorAll('#gallery-grid .gallery__item'))
+    .filter(el => el.style.pointerEvents !== 'none');
+}
+
+function openLightbox(idx) {
+  buildLbList();
+  lbCurrent = idx;
+  showLbSlide();
+  lb.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+
+function showLbSlide() {
+  const el = lbItems[lbCurrent];
+  if (!el) return;
+  lbImg.src   = el.dataset.img || el.querySelector('img').src;
+  lbImg.alt   = el.dataset.title || '';
+  lbTitle.textContent = el.dataset.title || '';
+  lbTag.textContent   = el.dataset.tag  || '';
+}
+
+function closeLightbox() {
+  lb.style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('#gallery-grid .gallery__item').forEach((el, i) => {
+  el.style.cursor = 'pointer';
+  el.addEventListener('click', () => {
+    buildLbList();
+    const visible = lbItems.indexOf(el);
+    openLightbox(visible >= 0 ? visible : 0);
+  });
+});
+
+lbClose.addEventListener('click', closeLightbox);
+lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+lbPrev.addEventListener('click', () => { lbCurrent = (lbCurrent - 1 + lbItems.length) % lbItems.length; showLbSlide(); });
+lbNext.addEventListener('click', () => { lbCurrent = (lbCurrent + 1) % lbItems.length; showLbSlide(); });
+document.addEventListener('keydown', e => {
+  if (lb.style.display === 'flex') {
+    if (e.key === 'Escape')     closeLightbox();
+    if (e.key === 'ArrowLeft')  { lbCurrent = (lbCurrent - 1 + lbItems.length) % lbItems.length; showLbSlide(); }
+    if (e.key === 'ArrowRight') { lbCurrent = (lbCurrent + 1) % lbItems.length; showLbSlide(); }
+  }
+});
+
+/* =====================================================
+   DROP ZONE — fitxers
+   ===================================================== */
+const dropZone  = document.getElementById('dropZone');
+const fileInput = document.getElementById('fileInput');
+if (dropZone && fileInput) {
+  const updateLabel = files => {
+    dropZone.querySelector('.drop-zone__title').textContent =
+      files.length === 1 ? files[0].name : `${files.length} fitxers seleccionats`;
+    dropZone.style.borderColor = 'var(--c-gold)';
+  };
+  dropZone.addEventListener('click', () => fileInput.click());
+  dropZone.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') fileInput.click(); });
+  dropZone.addEventListener('dragover',  e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+  dropZone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropZone.classList.remove('drag-over');
+    if (e.dataTransfer.files.length) updateLabel(e.dataTransfer.files);
+  });
+  fileInput.addEventListener('change', () => {
+    if (fileInput.files.length) updateLabel(fileInput.files);
+  });
+}
+
+/* =====================================================
+   FORM — validació i enviament
+   ===================================================== */
+const form = document.getElementById('pressupost-form');
+const formSuccess = document.getElementById('form-success');
+
+function setError(fieldId, msg) {
+  const field = document.getElementById(fieldId);
+  if (!field) return;
+  field.style.borderColor = '#c0392b';
+  let err = field.parentNode.querySelector('.field-error');
+  if (!err) {
+    err = document.createElement('span');
+    err.className = 'field-error';
+    err.style.cssText = 'font-size:.75rem;color:#c0392b;margin-top:2px;';
+    field.parentNode.appendChild(err);
+  }
+  err.textContent = msg;
+}
+
+function clearErrors() {
+  form.querySelectorAll('.field-error').forEach(e => e.remove());
+  form.querySelectorAll('.form__input, .form__select, .form__textarea').forEach(f => {
+    f.style.borderColor = '';
+  });
+}
+
+function validateEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+if (form) {
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    clearErrors();
+    let valid = true;
+
+    const nom    = document.getElementById('f-nom');
+    const email  = document.getElementById('f-email');
+    const tel    = document.getElementById('f-tel');
+
+    if (!nom.value.trim()) {
+      setError('f-nom', 'El nom és obligatori'); valid = false;
+    }
+    if (!email.value.trim()) {
+      setError('f-email', 'El correu és obligatori'); valid = false;
+    } else if (!validateEmail(email.value.trim())) {
+      setError('f-email', 'Format de correu no vàlid'); valid = false;
+    }
+    if (!tel.value.trim()) {
+      setError('f-tel', 'El telèfon és obligatori'); valid = false;
+    }
+
+    if (!valid) return;
+
+    /* Construir mailto amb les dades del formulari */
+    const empresa  = document.getElementById('f-empresa').value;
+    const material = document.getElementById('f-material').value;
+    const notes    = document.getElementById('f-notes').value;
+    const subject  = encodeURIComponent('Sol·licitud de pressupost — ' + (empresa || nom.value));
+    const body     = encodeURIComponent(
+      `Nom: ${nom.value}\nEmpresa: ${empresa}\nEmail: ${email.value}\nTelèfon: ${tel.value}\nMaterial: ${material}\n\n${notes}`
+    );
+    window.location.href = `mailto:info@mecalda.es?subject=${subject}&body=${body}`;
+
+    /* Mostrar confirmació */
+    setTimeout(() => {
+      formSuccess.style.display = 'flex';
+      form.reset();
+      clearErrors();
+    }, 300);
+  });
+}
+
+/* =====================================================
+   LANGUAGE SWITCHER — sistema complet CA / ES / EN
+   ===================================================== */
+const T = {
+  CA: {
+    'nav-cap':'Capacitats','nav-maq':'Maquinària','nav-proj':'Projectes','nav-proc':'Procés','nav-cont':'Contacte',
+    'nav-cta':'Contactar amb nosaltres',
+    'hero-eyebrow':'Mecanitzats i Serveis ALDA SL',
+    'hero-title':'Mecanització de precisió<br><strong>per a la indústria</strong>',
+    'hero-sub':'Fabricació de peces, recanvis i solucions mecàniques amb els més alts estàndards de qualitat tècnica.',
+    'hero-btn1':'Contactar amb nosaltres','hero-btn2':'Veure capacitats',
+    'stat-1-lbl':"d'experiència en mecanització",'stat-2-lbl':'toleràncies de precisió',
+    'stat-3-unit':'serveis','stat-3-lbl':'torn, fresat, soldadura i més','stat-4-lbl':'resposta garantida',
+    'intro-tag':'Torn, fresat, soldadura<br>i molts més serveis <em>a mesura</em><br>des de Sant Fruitós de Bages.',
+    'intro-body1':"Som una empresa familiar fundada el 2015, però amb més de vint anys d'experiència en el sector de la mecanització. Oferim reparacions, manteniments, muntatges, utillatges, remeses i peces úniques, adaptant-nos a qualsevol necessitat que precisin els nostres clients.",
+    'intro-body2':"Disposem de maquinària per mecanitzar tant en torn com en fresadores, centres de mecanitzat, roscadores, trepants, entalladores i maquinària per soldar. El nostre ferm compromís: màxima qualitat, honestedat i confiança.",
+    'cap-label':'Capacitats tècniques','cap-title':'Serveis de mecanització',
+    'cap-desc':'Tecnologia avançada i expertesa tècnica per a la fabricació de peces de la màxima precisió.',
+    'cap-1-title':'Tornejat CNC','cap-1-desc':"Torns de control numèric d'alta precisió per a la fabricació de peces de revolució. Diàmetres fins a 500mm, toleràncies de ±0,005mm.",'cap-1-link':'Més informació',
+    'cap-2-title':'Fresat 3, 4 i 5 eixos','cap-2-desc':'Centres de mecanitzat verticals i horitzontals amb capacitat de 5 eixos simultanis per a geometries complexes i superfícies de forma lliure.','cap-2-link':'Més informació',
+    'cap-3-title':'Fabricació de peces','cap-3-desc':"Producció de peces unitàries i sèries curtes o mitjanes. Des del plànol o model 3D fins a la peça acabada i verificada dimensionalment.",'cap-3-link':'Més informació',
+    'cap-4-title':'Reparació industrial','cap-4-desc':"Reproducció de peces fora de catàleg, reparació de components desgastats i fabricació urgent de recanvis per a minimitzar aturades de producció.",'cap-4-link':'Més informació',
+    'cap-5-title':'Utillatges i fixacions','cap-5-desc':"Disseny i fabricació d'utillatges de mecanitzat, fixacions, plantilles i dispositius d'inspecció a mida per a optimitzar processos productius.",'cap-5-link':'Més informació',
+    'cap-6-title':'Soldadura i conjunts','cap-6-desc':"Soldadura TIG, MIG i elèctrica per a estructures metàl·liques, conjunts soldats i posterior mecanitzat de precisió sobre l'estructura acabada.",'cap-6-link':'Més informació',
+    'trust-text':"<strong>Precisió. Fiabilitat. Experiència.</strong> — Cada peça que surt del nostre taller és el resultat d'un procés rigorós de fabricació i control dimensional.",
+    'maq-label':'Parc de maquinària','maq-title':'Equipament tècnic','maq-desc':"Maquinària d'última generació per a garantir precisió, repetibilitat i capacitat de producció.",
+    'maq-filter-all':'Tots','maq-filter-torn':'Torns CNC','maq-filter-fresat':'Centres de fresat','maq-filter-control':'Control dimensional','maq-filter-aux':'Auxiliar',
+    'proj-label':'Experiència i sectors','proj-title':'Projectes realitzats',
+    'proj-filter-all':'Tots','proj-filter-ali':'Alimentació','proj-filter-pack':'Packaging','proj-filter-auto':'Automoció','proj-filter-maq':'Maquinària','proj-filter-en':'Energia',
+    'proc-label':'Com treballem','proc-title':'Procés de treball',
+    'proc-1-lbl':'Fase 1','proc-1-title':'Recepció de plànols','proc-1-desc':'Acceptem PDF, DWG, DXF, STEP, STP i IGES. Estudi inicial dels requeriments geomètrics, toleràncies i materials especificats.',
+    'proc-2-lbl':'Fase 2','proc-2-title':'Estudi tècnic','proc-2-desc':"Anàlisi de viabilitat, selecció d'estratègia de mecanitzat, programació CAM i definició dels controls de qualitat necessaris.",
+    'proc-3-lbl':'Fase 3','proc-3-title':'Pressupost detallat','proc-3-desc':'Oferta clara amb desglossament de costos, terminis de fabricació i condicions tècniques. Resposta en menys de 24 hores per a comandes estàndard.',
+    'proc-4-lbl':'Fase 4','proc-4-title':'Fabricació','proc-4-desc':"Mecanitzat en la nostra instal·lació amb maquinària CNC d'alta precisió, seguiment de l'ordre de fabricació i control intermedi de cotes crítiques.",
+    'proc-5-lbl':'Fase 5','proc-5-title':'Control de qualitat','proc-5-desc':'Inspecció dimensional 3D amb CMM, verificació de tots els paràmetres especificats i emissió de certificat de conformitat si es requereix.',
+    'proc-6-lbl':'Fase 6','proc-6-title':'Entrega','proc-6-desc':"Embalatge industrial adequat, documentació tècnica adjunta i gestió del transport. Possibilitat de recollida al taller o lliurament a les vostres instal·lacions.",
+    'budget-label':'Contacte tècnic','budget-title':'Sol·licitar pressupost','budget-desc':'Envieu-nos la documentació tècnica i us respondrem en menys de 24 hores amb una oferta detallada.',
+    'budget-info1-title':'Resposta en 24 hores','budget-info1-desc':'Per a qualsevol consulta o aclariment sobre els nostres serveis.',
+    'budget-info2-title':'Formats acceptats','budget-info2-desc':'PDF, DWG, DXF, STEP, STP, IGES i qualsevol format CAD estàndard.',
+    'budget-info3-title':'Confidencialitat garantida','budget-info3-desc':'Tota la documentació tècnica rebuda és tractada amb la màxima confidencialitat.',
+    'form-nom':'Nom i cognoms','form-empresa':'Empresa','form-email':'Correu electrònic','form-tel':'Telèfon','form-material':'Material','form-notes':'Descripció tècnica','form-upload':'Documentació tècnica',
+    'form-upload-title':'Arrossegueu fitxers aquí','form-upload-sub':'o feu clic per seleccionar',
+    'form-submit':'Enviar sol·licitud de pressupost',
+  },
+  ES: {
+    'nav-cap':'Capacidades','nav-maq':'Maquinaria','nav-proj':'Proyectos','nav-proc':'Proceso','nav-cont':'Contacto',
+    'nav-cta':'Contactar con nosotros',
+    'hero-eyebrow':'Mecanizados y Servicios ALDA SL',
+    'hero-title':'Mecanización de precisión<br><strong>para la industria</strong>',
+    'hero-sub':'Fabricación de piezas, recambios y soluciones mecánicas con los más altos estándares de calidad técnica.',
+    'hero-btn1':'Contactar con nosotros','hero-btn2':'Ver capacidades',
+    'stat-1-lbl':'de experiencia en mecanización','stat-2-lbl':'tolerancias de precisión',
+    'stat-3-unit':'servicios','stat-3-lbl':'torno, fresado, soldadura y más','stat-4-lbl':'respuesta garantizada',
+    'intro-tag':'Torno, fresado, soldadura<br>y muchos más servicios <em>a medida</em><br>desde Sant Fruitós de Bages.',
+    'intro-body1':'Somos una empresa familiar fundada en 2015, pero con más de veinte años de experiencia en el sector de la mecanización. Ofrecemos reparaciones, mantenimientos, montajes, utillajes, remesas y piezas únicas, adaptándonos a cualquier necesidad que precisen nuestros clientes.',
+    'intro-body2':'Disponemos de maquinaria para mecanizar tanto en torno como en fresadoras, centros de mecanizado, roscadoras, taladradoras, entalladores y maquinaria para soldar. Nuestro firme compromiso: máxima calidad, honestidad y confianza.',
+    'cap-label':'Capacidades técnicas','cap-title':'Servicios de mecanización',
+    'cap-desc':'Tecnología avanzada y experiencia técnica para la fabricación de piezas de la máxima precisión.',
+    'cap-1-title':'Torneado CNC','cap-1-desc':'Tornos de control numérico de alta precisión para la fabricación de piezas de revolución. Diámetros hasta 500mm, tolerancias de ±0,005mm.','cap-1-link':'Más información',
+    'cap-2-title':'Fresado 3, 4 y 5 ejes','cap-2-desc':'Centros de mecanizado verticales y horizontales con capacidad de 5 ejes simultáneos para geometrías complejas y superficies de forma libre.','cap-2-link':'Más información',
+    'cap-3-title':'Fabricación de piezas','cap-3-desc':'Producción de piezas unitarias y series cortas o medias. Desde el plano o modelo 3D hasta la pieza acabada y verificada dimensionalmente.','cap-3-link':'Más información',
+    'cap-4-title':'Reparación industrial','cap-4-desc':'Reproducción de piezas fuera de catálogo, reparación de componentes desgastados y fabricación urgente de repuestos para minimizar paradas de producción.','cap-4-link':'Más información',
+    'cap-5-title':'Utillajes y fijaciones','cap-5-desc':'Diseño y fabricación de utillajes de mecanizado, fijaciones, plantillas y dispositivos de inspección a medida para optimizar procesos productivos.','cap-5-link':'Más información',
+    'cap-6-title':'Soldadura y conjuntos','cap-6-desc':'Soldadura TIG, MIG y eléctrica para estructuras metálicas, conjuntos soldados y posterior mecanizado de precisión sobre la estructura acabada.','cap-6-link':'Más información',
+    'trust-text':'<strong>Precisión. Fiabilidad. Experiencia.</strong> — Cada pieza que sale de nuestro taller es el resultado de un proceso riguroso de fabricación y control dimensional.',
+    'maq-label':'Parque de maquinaria','maq-title':'Equipamiento técnico','maq-desc':'Maquinaria de última generación para garantizar precisión, repetibilidad y capacidad de producción.',
+    'maq-filter-all':'Todos','maq-filter-torn':'Tornos CNC','maq-filter-fresat':'Centros de fresado','maq-filter-control':'Control dimensional','maq-filter-aux':'Auxiliar',
+    'proj-label':'Experiencia y sectores','proj-title':'Proyectos realizados',
+    'proj-filter-all':'Todos','proj-filter-ali':'Alimentación','proj-filter-pack':'Packaging','proj-filter-auto':'Automoción','proj-filter-maq':'Maquinaria','proj-filter-en':'Energía',
+    'proc-label':'Cómo trabajamos','proc-title':'Proceso de trabajo',
+    'proc-1-lbl':'Fase 1','proc-1-title':'Recepción de planos','proc-1-desc':'Aceptamos PDF, DWG, DXF, STEP, STP e IGES. Estudio inicial de los requisitos geométricos, tolerancias y materiales especificados.',
+    'proc-2-lbl':'Fase 2','proc-2-title':'Estudio técnico','proc-2-desc':'Análisis de viabilidad, selección de estrategia de mecanizado, programación CAM y definición de los controles de calidad necesarios.',
+    'proc-3-lbl':'Fase 3','proc-3-title':'Presupuesto detallado','proc-3-desc':'Oferta clara con desglose de costes, plazos de fabricación y condiciones técnicas. Respuesta en menos de 24 horas para pedidos estándar.',
+    'proc-4-lbl':'Fase 4','proc-4-title':'Fabricación','proc-4-desc':'Mecanizado en nuestra instalación con maquinaria CNC de alta precisión, seguimiento de la orden de fabricación y control intermedio de cotas críticas.',
+    'proc-5-lbl':'Fase 5','proc-5-title':'Control de calidad','proc-5-desc':'Inspección dimensional 3D con CMM, verificación de todos los parámetros especificados y emisión de certificado de conformidad si se requiere.',
+    'proc-6-lbl':'Fase 6','proc-6-title':'Entrega','proc-6-desc':'Embalaje industrial adecuado, documentación técnica adjunta y gestión del transporte. Posibilidad de recogida en el taller o entrega en sus instalaciones.',
+    'budget-label':'Contacto técnico','budget-title':'Solicitar presupuesto','budget-desc':'Envíenos la documentación técnica y le responderemos en menos de 24 horas con una oferta detallada.',
+    'budget-info1-title':'Respuesta en 24 horas','budget-info1-desc':'Para cualquier consulta o aclaración sobre nuestros servicios.',
+    'budget-info2-title':'Formatos aceptados','budget-info2-desc':'PDF, DWG, DXF, STEP, STP, IGES y cualquier formato CAD estándar.',
+    'budget-info3-title':'Confidencialidad garantizada','budget-info3-desc':'Toda la documentación técnica recibida es tratada con la máxima confidencialidad.',
+    'form-nom':'Nombre y apellidos','form-empresa':'Empresa','form-email':'Correo electrónico','form-tel':'Teléfono','form-material':'Material','form-notes':'Descripción técnica','form-upload':'Documentación técnica',
+    'form-upload-title':'Arrastre archivos aquí','form-upload-sub':'o haga clic para seleccionar',
+    'form-submit':'Enviar solicitud de presupuesto',
+  },
+  EN: {
+    'nav-cap':'Capabilities','nav-maq':'Machinery','nav-proj':'Projects','nav-proc':'Process','nav-cont':'Contact',
+    'nav-cta':'Contact us',
+    'hero-eyebrow':'ALDA S.L. — Machining & Services',
+    'hero-title':'Precision machining<br><strong>for industry</strong>',
+    'hero-sub':'Manufacturing of parts, spare parts and mechanical solutions to the highest technical quality standards.',
+    'hero-btn1':'Contact us','hero-btn2':'View capabilities',
+    'stat-1-lbl':'years of machining experience','stat-2-lbl':'precision tolerances',
+    'stat-3-unit':'services','stat-3-lbl':'turning, milling, welding & more','stat-4-lbl':'guaranteed response',
+    'intro-tag':'Turning, milling, welding<br>and many more <em>custom</em> services<br>from Sant Fruitós de Bages.',
+    'intro-body1':'We are a family business founded in 2015, but with over twenty years of experience in the machining sector. We offer repairs, maintenance, assembly, tooling, batches and one-off parts, adapting to any need our clients may have.',
+    'intro-body2':'We have machinery for turning, milling, machining centres, thread cutting, drilling, shaping and welding. Our firm commitment: maximum quality, honesty and trust.',
+    'cap-label':'Technical capabilities','cap-title':'Machining services',
+    'cap-desc':'Advanced technology and technical expertise for the manufacture of parts to the highest precision.',
+    'cap-1-title':'CNC Turning','cap-1-desc':'High-precision CNC lathes for the manufacture of rotational parts. Diameters up to 500mm, tolerances of ±0.005mm.','cap-1-link':'Learn more',
+    'cap-2-title':'Milling 3, 4 & 5 axes','cap-2-desc':'Vertical and horizontal machining centres with 5-axis simultaneous capability for complex geometries and free-form surfaces.','cap-2-link':'Learn more',
+    'cap-3-title':'Part manufacturing','cap-3-desc':'Production of single parts and short or medium runs. From drawing or 3D model to finished and dimensionally verified part.','cap-3-link':'Learn more',
+    'cap-4-title':'Industrial repair','cap-4-desc':'Reproduction of discontinued parts, repair of worn components and urgent manufacture of spare parts to minimise production downtime.','cap-4-link':'Learn more',
+    'cap-5-title':'Tooling & fixtures','cap-5-desc':'Design and manufacture of machining jigs, fixtures, templates and custom inspection gauges to optimise production processes.','cap-5-link':'Learn more',
+    'cap-6-title':'Welding & assemblies','cap-6-desc':'TIG, MIG and arc welding for metal structures, welded assemblies and subsequent precision machining on the finished structure.','cap-6-link':'Learn more',
+    'trust-text':'<strong>Precision. Reliability. Experience.</strong> — Every part that leaves our workshop is the result of a rigorous manufacturing and dimensional inspection process.',
+    'maq-label':'Machine fleet','maq-title':'Technical equipment','maq-desc':'State-of-the-art machinery to guarantee precision, repeatability and production capacity.',
+    'maq-filter-all':'All','maq-filter-torn':'CNC Lathes','maq-filter-fresat':'Machining centres','maq-filter-control':'Dimensional control','maq-filter-aux':'Auxiliary',
+    'proj-label':'Experience & sectors','proj-title':'Completed projects',
+    'proj-filter-all':'All','proj-filter-ali':'Food industry','proj-filter-pack':'Packaging','proj-filter-auto':'Automotive','proj-filter-maq':'Machinery','proj-filter-en':'Energy',
+    'proc-label':'How we work','proc-title':'Work process',
+    'proc-1-lbl':'Phase 1','proc-1-title':'Drawing reception','proc-1-desc':'We accept PDF, DWG, DXF, STEP, STP and IGES. Initial study of geometric requirements, tolerances and specified materials.',
+    'proc-2-lbl':'Phase 2','proc-2-title':'Technical study','proc-2-desc':'Feasibility analysis, machining strategy selection, CAM programming and definition of required quality controls.',
+    'proc-3-lbl':'Phase 3','proc-3-title':'Detailed quotation','proc-3-desc':'Clear offer with cost breakdown, manufacturing lead times and technical conditions. Response within 24 hours for standard orders.',
+    'proc-4-lbl':'Phase 4','proc-4-title':'Manufacturing','proc-4-desc':'Machining at our facility with high-precision CNC machinery, manufacturing order tracking and intermediate control of critical dimensions.',
+    'proc-5-lbl':'Phase 5','proc-5-title':'Quality control','proc-5-desc':'3D dimensional inspection with CMM, verification of all specified parameters and issuance of conformity certificate if required.',
+    'proc-6-lbl':'Phase 6','proc-6-title':'Delivery','proc-6-desc':'Adequate industrial packaging, attached technical documentation and transport management. Option to collect at the workshop or delivery to your premises.',
+    'budget-label':'Technical contact','budget-title':'Request a quote','budget-desc':'Send us your technical documentation and we will respond within 24 hours with a detailed offer.',
+    'budget-info1-title':'Response within 24 hours','budget-info1-desc':'For any query or clarification about our services.',
+    'budget-info2-title':'Accepted formats','budget-info2-desc':'PDF, DWG, DXF, STEP, STP, IGES and any standard CAD format.',
+    'budget-info3-title':'Guaranteed confidentiality','budget-info3-desc':'All technical documentation received is treated with the utmost confidentiality.',
+    'form-nom':'Full name','form-empresa':'Company','form-email':'Email address','form-tel':'Phone','form-material':'Material','form-notes':'Technical description','form-upload':'Technical documentation',
+    'form-upload-title':'Drag files here','form-upload-sub':'or click to select',
+    'form-submit':'Send quote request',
+  }
+};
+
+function applyLang(lang) {
+  const t = T[lang];
+  if (!t) return;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const v = t[el.dataset.i18n];
+    if (v !== undefined) el.textContent = v;
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const v = t[el.dataset.i18nHtml];
+    if (v !== undefined) el.innerHTML = v;
+  });
+  document.documentElement.lang = lang.toLowerCase() === 'ca' ? 'ca' : lang.toLowerCase() === 'es' ? 'es' : 'en';
+  localStorage.setItem('alda-lang', lang);
+}
+
+let currentLang = localStorage.getItem('alda-lang') || 'CA';
+applyLang(currentLang);
+document.querySelectorAll('.nav__lang-btn').forEach(btn => {
+  if (btn.dataset.lang === currentLang) btn.classList.add('active');
+  else btn.classList.remove('active');
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav__lang-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentLang = btn.dataset.lang;
+    applyLang(currentLang);
+  });
+});
+
+/* =====================================================
+   MENÚ HAMBURGUESA
+   ===================================================== */
+const burger = document.getElementById('nav-burger');
+const mobileMenu = document.getElementById('mobile-menu');
+
+function toggleMenu(force) {
+  const open = force !== undefined ? force : !mobileMenu.classList.contains('open');
+  mobileMenu.classList.toggle('open', open);
+  burger.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+
+burger.addEventListener('click', () => toggleMenu());
+
+mobileMenu.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => toggleMenu(false));
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && mobileMenu.classList.contains('open')) toggleMenu(false);
+});
+
+/* Sincronitza els botons de llengua del menú mòbil */
+mobileMenu.querySelectorAll('.nav__lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav__lang-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll(`.nav__lang-btn[data-lang="${btn.dataset.lang}"]`)
+      .forEach(b => b.classList.add('active'));
+    currentLang = btn.dataset.lang;
+    applyLang(currentLang);
+  });
+});
+
+/* =====================================================
+   COMPTADORS ANIMATS — hero stats
+   ===================================================== */
+
+/* Override textContent only on the number part, keep the <span> unit */
+(function patchCounters() {
+  const nums = document.querySelectorAll('.hero__stat-num');
+  const targets = [
+    { val: 20,    dec: 0, prefix: '+' },
+    { val: 0.002, dec: 3, prefix: '±' },
+    { val: 7,     dec: 0, prefix: '' },
+    { val: 24,    dec: 0, prefix: '' },
+  ];
+  let done = false;
+  const obs = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting && !done) {
+      done = true;
+      nums.forEach((el, i) => {
+        const unit = el.querySelector('span');
+        const unitText = unit ? unit.outerHTML : '';
+        const { val, dec, prefix } = targets[i];
+        const start = performance.now();
+        const tick = ts => {
+          const p = Math.min((ts - start) / 1600, 1);
+          const e = 1 - Math.pow(1 - p, 3);
+          const v = val * e;
+          const fmt = dec ? v.toFixed(dec).replace('.', ',') : Math.round(v);
+          el.innerHTML = prefix + fmt + unitText;
+          if (p < 1) requestAnimationFrame(tick);
+          else el.innerHTML = prefix + (dec ? val.toFixed(dec).replace('.', ',') : val) + unitText;
+        };
+        requestAnimationFrame(tick);
+      });
+      obs.disconnect();
+    }
+  }, { threshold: 0.4 });
+  const statsEl = document.querySelector('.hero__stats');
+  if (statsEl) obs.observe(statsEl);
+})();
+
+/* =====================================================
+   NAV ACTIU PER SCROLL
+   ===================================================== */
+const sections = document.querySelectorAll('section[id], footer[id]');
+const navLinkEls = document.querySelectorAll('.nav__link');
+const secObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinkEls.forEach(l => l.classList.remove('active'));
+      const active = document.querySelector(`.nav__link[href="#${entry.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { rootMargin: '-40% 0px -50% 0px' });
+sections.forEach(s => secObs.observe(s));
+
+/* Add active style */
+const navActiveStyle = document.createElement('style');
+navActiveStyle.textContent = `.nav__link.active { color: var(--c-white); } .nav__link.active::after { width: 100%; }`;
+document.head.appendChild(navActiveStyle);
+
+/* =====================================================
+   BOTÓ SCROLL TO TOP
+   ===================================================== */
+const topBtn = document.createElement('button');
+topBtn.id = 'scroll-top';
+topBtn.setAttribute('aria-label', 'Tornar a dalt');
+topBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5 12 3m0 0 7.5 7.5M12 3v18"/></svg>`;
+topBtn.style.cssText = `
+  position:fixed;bottom:32px;right:32px;z-index:90;
+  width:44px;height:44px;border-radius:2px;
+  background:var(--c-gold);color:white;border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transform:translateY(12px);
+  transition:opacity .3s,transform .3s,background .2s;
+  box-shadow:0 4px 20px rgba(0,0,0,0.25);
+`;
+document.body.appendChild(topBtn);
+topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+window.addEventListener('scroll', () => {
+  const show = window.scrollY > 500;
+  topBtn.style.opacity = show ? '1' : '0';
+  topBtn.style.transform = show ? 'translateY(0)' : 'translateY(12px)';
+  topBtn.style.pointerEvents = show ? '' : 'none';
+}, { passive: true });
+
+/* =====================================================
+   EFECTE TILT 3D — cap cards i maq cards
+   ===================================================== */
+document.querySelectorAll('.cap-card, .maq-card').forEach(card => {
+  card.style.transition = 'transform 0.15s ease, box-shadow 0.15s ease';
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width  - 0.5;
+    const y = (e.clientY - r.top)  / r.height - 0.5;
+    card.style.transform = `perspective(600px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) scale(1.015)`;
+    card.style.boxShadow = `${-x * 12}px ${-y * 12}px 32px rgba(0,0,0,0.18)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+    card.style.boxShadow = '';
+  });
+});
+
+/* =====================================================
+   CURSOR SPOTLIGHT — secció hero
+   ===================================================== */
+const hero = document.querySelector('.hero');
+if (hero) {
+  const spotlight = document.createElement('div');
+  spotlight.style.cssText = `
+    position:absolute;pointer-events:none;z-index:3;
+    width:400px;height:400px;border-radius:50%;
+    background:radial-gradient(circle, rgba(204,21,32,0.08) 0%, transparent 70%);
+    transform:translate(-50%,-50%);
+    transition:left 0.12s ease,top 0.12s ease;
+    left:50%;top:50%;
+  `;
+  hero.appendChild(spotlight);
+  hero.addEventListener('mousemove', e => {
+    const r = hero.getBoundingClientRect();
+    spotlight.style.left = (e.clientX - r.left) + 'px';
+    spotlight.style.top  = (e.clientY - r.top)  + 'px';
+  });
+}
+
+/* =====================================================
+   PARALLAX SUAU — contingut hero en scroll
+   ===================================================== */
+const heroContent = document.querySelector('.hero__content');
+if (heroContent) {
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y < window.innerHeight) {
+      heroContent.style.transform = `translateY(${y * 0.18}px)`;
+      heroContent.style.opacity   = 1 - (y / window.innerHeight) * 0.6;
+    }
+  }, { passive: true });
+}
+</script>
+
+</body>
+</html>
